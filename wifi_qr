@@ -1,0 +1,17 @@
+import qrcode
+
+# Get Wi-Fi details from user
+ssid = input("Enter Wi-Fi Network Name (SSID): ")
+password = input("Enter Wi-Fi Password: ")
+encryption = input("Enter Encryption Type (WPA/WEP or leave blank for open network): ")
+
+# Format the Wi-Fi QR code string
+wifi_config = f"WIFI:T:{encryption};S:{ssid};P:{password};;"
+
+# Generate QR code
+qr = qrcode.make(wifi_config)
+
+# Save the QR code
+qr.save("wifi_qrcode.png")
+
+print("Wi-Fi QR Code saved as 'wifi_qrcode.png'.")
